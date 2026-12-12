@@ -152,7 +152,7 @@ function renderEmployee(employee) {
   const name = get("ชื่อพนักงาน");
   $("employeeName").textContent = name;
   $("employeeCode").textContent = "รหัสพนักงาน: " + get("รหัส");
-  $("avatar").textContent = name === "-" ? "EMP" : name.trim().slice(0, 2);
+  
   $("position").textContent = get("ตำแหน่ง");
   $("department").textContent = get("แผนก");
   $("branch").textContent = get("ชื่อสาขา");
