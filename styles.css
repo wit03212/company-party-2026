@@ -153,3 +153,12 @@ td { color:#dce7f5; }
   .stat strong { font-size:24px; }
   .verified { margin-left:0; }
 }
+
+.brand-mark {
+  width: 64px;
+  min-width: 64px;
+  height: 52px;
+  font-size: 17px;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
