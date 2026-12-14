@@ -162,3 +162,49 @@ td { color:#dce7f5; }
   letter-spacing: 0;
   flex-shrink: 0;
 }
+
+
+/* Name-based employee search */
+.name-search-toggle {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.name-search-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(8, 17, 31, 0.4);
+}
+
+.name-search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.name-result {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface-2);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.name-result:hover {
+  border-color: var(--accent-2);
+}
+
+.name-result small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
