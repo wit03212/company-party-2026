@@ -44,6 +44,23 @@
           <label for="employeeId">รหัสพนักงาน</label>
           <div class="input-row"><input id="employeeId" autocomplete="off" placeholder="กรอกรหัสพนักงาน" required><button class="primary" type="submit">ค้นหาข้อมูล <span>→</span></button></div>
         </form>
+
+        <button id="toggleNameSearch" class="secondary name-search-toggle" type="button">
+  <span>⌕</span> ลืมรหัสพนักงาน? ค้นหาด้วยชื่อ
+</button>
+
+<div id="nameSearchPanel" class="name-search-panel hidden">
+  <form id="nameSearchForm" class="lookup">
+    <label for="employeeNameQuery">ชื่อหรือนามสกุล</label>
+    <div class="input-row">
+      <input id="employeeNameQuery" autocomplete="off" placeholder="พิมพ์ชื่อหรือบางส่วนของชื่อ">
+      <button class="primary" type="submit">ค้นหาชื่อ</button>
+    </div>
+  </form>
+  <div id="nameSearchMessage" class="message" aria-live="polite"></div>
+  <div id="nameSearchResults" class="name-search-results"></div>
+</div>
+        
         <div id="lookupMessage" class="message" aria-live="polite"></div>
         <div id="employeeCard" class="employee-card hidden">
           <div class="employee-top"><div><span class="muted-label">EMPLOYEE PROFILE</span><h3 id="employeeName">-</h3><p id="employeeCode">-</p></div><span class="verified">✓ VERIFIED</span></div>
