@@ -147,6 +147,145 @@ $("lookupForm").addEventListener("submit", async (event) => {
   }
 });
 
+
+// เปิด/ปิดช่องค้นหาด้วยชื่อพนักงาน
+$("toggleNameSearch").addEventListener("click", () => {
+  const panel = $("nameSearchPanel");
+  panel.classList.toggle("hidden");
+
+  if (!panel.classList.contains("hidden")) {
+    $("employeeNameQuery").focus();
+  }
+});
+
+// ค้นหาพนักงานจากชื่อหรือนามสกุล
+$("nameSearchForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const query = $("employeeNameQuery").value.trim();
+  const resultsBox = $("nameSearchResults");
+
+  resultsBox.innerHTML = "";
+  setMessage("nameSearchMessage", "กำลังค้นหารายชื่อ...");
+
+  try {
+    const result = await api({
+      action: "employeesearch",
+      token: staffToken,
+      query: query
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "ค้นหารายชื่อไม่สำเร็จ");
+    }
+
+    const employees = result.employees || [];
+
+    if (!employees.length) {
+      setMessage("nameSearchMessage", "ไม่พบรายชื่อพนักงาน", "error");
+      return;
+    }
+
+    setMessage(
+      "nameSearchMessage",
+      `พบพนักงาน ${employees.length} รายชื่อ กรุณาเลือกชื่อของคุณ`,
+      "success"
+    );
+
+    employees.forEach(employee => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "name-result";
+
+      const info = document.createElement("span");
+      info.textContent = employee.name || "-";
+
+      const detail = document.createElement("small");
+      detail.textContent =
+        `${employee.department || "-"} · ${employee.branch || "-"}`;
+
+      info.appendChild(detail);
+
+      const arrow = document.createElement("span");
+      arrow.textContent = "เลือก →";
+
+      button.appendChild(info);
+      button.appendChild(arrow);
+
+      button.addEventListener("click", async () => {
+        await selectEmployeeByCode(employee.code);
+      });
+
+      resultsBox.appendChild(button);
+    });
+
+  } catch (error) {
+    setMessage("nameSearchMessage", error.message, "error");
+
+    if (/Session หมดอายุ/.test(error.message)) {
+      staffToken = "";
+      showLogin();
+    }
+  }
+});
+
+// เมื่อเลือกชื่อแล้ว ให้ดึงข้อมูลพนักงานด้วยรหัสเดิม
+async function selectEmployeeByCode(code) {
+  currentEmployee = null;
+  $("employeeCard").classList.add("hidden");
+  $("confirmCheckin").disabled = true;
+
+  setMessage("nameSearchMessage", "กำลังโหลดข้อมูลพนักงาน...");
+
+  try {
+    const result = await api({
+      action: "employee",
+      token: staffToken,
+      code: String(code || "").trim()
+    });
+
+    if (!result.success) {
+      throw new Error(result.message || "ค้นหาข้อมูลไม่สำเร็จ");
+    }
+
+    if (result.checkedIn) {
+      setMessage(
+        "nameSearchMessage",
+        "พนักงานรายนี้เช็คอินไปแล้ว",
+        "error"
+      );
+      return;
+    }
+
+    currentEmployee = result.employee;
+    renderEmployee(currentEmployee);
+
+    $("employeeCard").classList.remove("hidden");
+    $("confirmCheckin").disabled = false;
+
+    $("nameSearchPanel").classList.add("hidden");
+    $("nameSearchResults").innerHTML = "";
+    $("employeeNameQuery").value = "";
+
+    setMessage(
+      "lookupMessage",
+      "พบข้อมูลพนักงาน กรุณาตรวจสอบความถูกต้อง",
+      "success"
+    );
+
+    setMessage("nameSearchMessage", "");
+
+  } catch (error) {
+    setMessage("nameSearchMessage", error.message, "error");
+
+    if (/Session หมดอายุ/.test(error.message)) {
+      staffToken = "";
+      showLogin();
+    }
+  }
+}
+
+
 function renderEmployee(employee) {
   const get = (key) => employee[key] || "-";
   const name = get("ชื่อพนักงาน");
